@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>未來感矩陣倒數計時器</title>
+    <title>畢典會考倒數計時器</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -35,21 +35,30 @@
             z-index: 0;
         }
 
-        /* 主計時器容器 */
-        .container {
+        /* 兩組倒數的外層 */
+        .countdown-grid {
             position: relative;
             z-index: 1;
+            display: flex;
+            gap: 28px;
+            width: min(94vw, 1280px);
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* 單一倒數卡片 */
+        .container {
+            flex: 1 1 0;
             background: var(--box-bg);
-            padding: 40px 60px;
+            padding: 40px 36px;
             border: 1px solid rgba(0, 243, 255, 0.4);
             border-radius: 12px;
             box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), 
                         inset 0 0 20px rgba(0, 243, 255, 0.1);
             text-align: center;
-            /* 讓後方的代碼雨產生高科技模糊折射 */
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            max-width: 90%;
+            min-width: 0;
         }
 
         /* 新增的指定中文標題 */
@@ -57,7 +66,7 @@
             font-size: 20px;
             color: #ffffff;
             letter-spacing: 3px;
-            margin-bottom: 10px;
+            margin-bottom: 40px;
             font-weight: 400;
             text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
         }
@@ -135,12 +144,29 @@
             50% { opacity: 0.2; }
         }
 
+        @media (max-width: 1100px) {
+            body, html {
+                overflow-y: auto;
+                align-items: flex-start;
+            }
+
+            .countdown-grid {
+                flex-direction: column;
+                width: min(92vw, 680px);
+                padding: 28px 0;
+            }
+        }
+
         @media (max-width: 600px) {
-            .timer-wrapper { gap: 10px; }
-            .time-box { width: 65px; }
-            .time-value { font-size: 32px; }
-            .separator { font-size: 32px; }
-            .container { padding: 30px 20px; }
+            .timer-wrapper { gap: 8px; }
+            .time-box { width: 62px; }
+            .time-value { font-size: 30px; }
+            .separator { font-size: 30px; }
+            .container { padding: 28px 16px; }
+            .main-title {
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
         }
     </style>
 </head>
@@ -148,36 +174,68 @@
 
     <canvas id="matrix-canvas"></canvas>
 
-    <div class="container">
-        <div class="main-title">距離 2027/06/08 10:30 還有</div>
-        <div class="sub-title">SYSTEM COUNTDOWN</div>
-        
-        <div class="timer-wrapper">
-            <div class="time-box">
-                <div class="time-value" id="days">00</div>
-                <div class="time-label">DAYS</div>
+    <div class="countdown-grid">
+        <div class="container">
+            <div class="main-title">距離 2027/06/08 10:30 畢業典禮結束 還有</div>
+
+            <div class="timer-wrapper">
+                <div class="time-box">
+                    <div class="time-value" id="grad-days">00</div>
+                    <div class="time-label">DAYS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-hours">00</div>
+                    <div class="time-label">HOURS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-minutes">00</div>
+                    <div class="time-label">MINS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-seconds">00</div>
+                    <div class="time-label">SECS</div>
+                </div>
             </div>
-            <div class="separator">:</div>
-            <div class="time-box">
-                <div class="time-value" id="hours">00</div>
-                <div class="time-label">HOURS</div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="grad-progress-bar"></div>
             </div>
-            <div class="separator">:</div>
-            <div class="time-box">
-                <div class="time-value" id="minutes">00</div>
-                <div class="time-label">MINS</div>
-            </div>
-            <div class="separator">:</div>
-            <div class="time-box">
-                <div class="time-value" id="seconds">00</div>
-                <div class="time-label">SECS</div>
-            </div>
+            <div class="percentage-text" id="grad-percentage">0.000000%</div>
         </div>
 
-        <div class="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
+        <div class="container">
+            <div class="main-title">距離 2027/05/15 08:00 國中會考開始 還有</div>
+
+            <div class="timer-wrapper">
+                <div class="time-box">
+                    <div class="time-value" id="exam-days">00</div>
+                    <div class="time-label">DAYS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="exam-hours">00</div>
+                    <div class="time-label">HOURS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="exam-minutes">00</div>
+                    <div class="time-label">MINS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="exam-seconds">00</div>
+                    <div class="time-label">SECS</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="exam-progress-bar"></div>
+            </div>
+            <div class="percentage-text" id="exam-percentage">0.000000%</div>
         </div>
-        <div class="percentage-text" id="percentage">0.000000%</div>
     </div>
 
     <script>
@@ -211,7 +269,7 @@
             for (let i = 0; i < rainDrops.length; i++) {
                 // 隨機挑選字元
                 const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-                
+
                 // 隨機讓某些剛落下的字頭呈現白色高亮，增加層次感
                 if(Math.random() > 0.98) {
                     ctx.fillStyle = '#ffffff';
@@ -233,24 +291,34 @@
 
 
         // ==================== 2. 倒數計時與進度條邏輯 ====================
-        // 設定起始時間：2026年6月12日 21:22:32
+        // 兩組倒數共用同一起算時間
         const startDate = new Date("2026-06-12T21:22:32+08:00").getTime();
-        // 設定結束時間：2027年6月8日 10:30:00
-        const endDate = new Date("2027-06-08T10:30:00+08:00").getTime();
-        const totalDuration = endDate - startDate;
 
-        function updateTimer() {
-            const now = new Date().getTime();
-            const remainingTime = endDate - now;
+        const timers = [
+            {
+                prefix: "grad",
+                endDate: new Date("2027-06-08T10:30:00+08:00").getTime()
+            },
+            {
+                prefix: "exam",
+                endDate: new Date("2027-05-15T08:00:00+08:00").getTime()
+            }
+        ];
+
+        function updateCountdown(timer) {
+            const now = Date.now();
+            const remainingTime = timer.endDate - now;
+            const totalDuration = timer.endDate - startDate;
             const elapsedTime = now - startDate;
+            const prefix = timer.prefix;
 
             if (remainingTime <= 0) {
-                document.getElementById('days').innerText = "00";
-                document.getElementById('hours').innerText = "00";
-                document.getElementById('minutes').innerText = "00";
-                document.getElementById('seconds').innerText = "00";
-                document.getElementById('progress-bar').style.width = "100%";
-                document.getElementById('percentage').innerText = "100.000000% - TARGET REACHED";
+                document.getElementById(prefix + '-days').innerText = "00";
+                document.getElementById(prefix + '-hours').innerText = "00";
+                document.getElementById(prefix + '-minutes').innerText = "00";
+                document.getElementById(prefix + '-seconds').innerText = "00";
+                document.getElementById(prefix + '-progress-bar').style.width = "100%";
+                document.getElementById(prefix + '-percentage').innerText = "100.000000% - TARGET REACHED";
                 return;
             }
 
@@ -259,21 +327,24 @@
             const minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
 
-            document.getElementById('days').innerText = String(days).padStart(2, '0');
-            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            document.getElementById(prefix + '-days').innerText = String(days).padStart(2, '0');
+            document.getElementById(prefix + '-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById(prefix + '-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById(prefix + '-seconds').innerText = String(seconds).padStart(2, '0');
 
             let percentage = (elapsedTime / totalDuration) * 100;
             percentage = Math.max(0, Math.min(percentage, 100));
 
-            document.getElementById('progress-bar').style.width = percentage + "%";
-            document.getElementById('percentage').innerText = percentage.toFixed(6) + "%";
+            document.getElementById(prefix + '-progress-bar').style.width = percentage + "%";
+            document.getElementById(prefix + '-percentage').innerText = percentage.toFixed(6) + "%";
         }
 
-        // 高頻更新讓百分比動態更流暢
-        setInterval(updateTimer, 50);
-        updateTimer();
+        function updateTimers() {
+            timers.forEach(updateCountdown);
+        }
+
+        setInterval(updateTimers, 50);
+        updateTimers();
     </script>
 </body>
 </html>
