@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>畢典會考倒數計時器</title>
+    <title>未來感矩陣倒數計時器</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -25,7 +25,6 @@
             align-items: center;
         }
 
-        /* 駭客任務代碼雨 Canvas */
         #matrix-canvas {
             position: absolute;
             top: 0;
@@ -35,25 +34,23 @@
             z-index: 0;
         }
 
-        /* 兩組倒數的外層 */
         .countdown-grid {
             position: relative;
             z-index: 1;
             display: flex;
-            gap: 28px;
-            width: min(94vw, 1280px);
+            gap: 22px;
+            width: min(96vw, 1680px);
             justify-content: center;
             align-items: stretch;
         }
 
-        /* 單一倒數卡片 */
         .container {
             flex: 1 1 0;
             background: var(--box-bg);
-            padding: 40px 36px;
+            padding: 36px 24px;
             border: 1px solid rgba(0, 243, 255, 0.4);
             border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), 
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15),
                         inset 0 0 20px rgba(0, 243, 255, 0.1);
             text-align: center;
             backdrop-filter: blur(12px);
@@ -61,28 +58,19 @@
             min-width: 0;
         }
 
-        /* 新增的指定中文標題 */
         .main-title {
             font-size: 20px;
             color: #ffffff;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             margin-bottom: 40px;
             font-weight: 400;
             text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
         }
 
-        .sub-title {
-            font-size: 26px;
-            font-weight: 900;
-            letter-spacing: 4px;
-            margin-bottom: 40px;
-            text-shadow: 0 0 12px var(--neon-color);
-        }
-
         .timer-wrapper {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 14px;
             margin-bottom: 40px;
         }
 
@@ -90,11 +78,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100px;
+            width: 88px;
         }
 
         .time-value {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 700;
             text-shadow: 0 0 15px var(--neon-color);
         }
@@ -108,7 +96,7 @@
         }
 
         .separator {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 700;
             animation: blink 1s infinite;
         }
@@ -144,7 +132,7 @@
             50% { opacity: 0.2; }
         }
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1280px) {
             body, html {
                 overflow-y: auto;
                 align-items: flex-start;
@@ -176,34 +164,34 @@
 
     <div class="countdown-grid">
         <div class="container">
-            <div class="main-title">距離 2027/06/08 10:30 畢業典禮結束 還有</div>
+            <div class="main-title">距離 2027/01/20 16:00 寒假開始 還有</div>
 
             <div class="timer-wrapper">
                 <div class="time-box">
-                    <div class="time-value" id="grad-days">00</div>
+                    <div class="time-value" id="winter-days">00</div>
                     <div class="time-label">DAYS</div>
                 </div>
                 <div class="separator">:</div>
                 <div class="time-box">
-                    <div class="time-value" id="grad-hours">00</div>
+                    <div class="time-value" id="winter-hours">00</div>
                     <div class="time-label">HOURS</div>
                 </div>
                 <div class="separator">:</div>
                 <div class="time-box">
-                    <div class="time-value" id="grad-minutes">00</div>
+                    <div class="time-value" id="winter-minutes">00</div>
                     <div class="time-label">MINS</div>
                 </div>
                 <div class="separator">:</div>
                 <div class="time-box">
-                    <div class="time-value" id="grad-seconds">00</div>
+                    <div class="time-value" id="winter-seconds">00</div>
                     <div class="time-label">SECS</div>
                 </div>
             </div>
 
             <div class="progress-container">
-                <div class="progress-bar" id="grad-progress-bar"></div>
+                <div class="progress-bar" id="winter-progress-bar"></div>
             </div>
-            <div class="percentage-text" id="grad-percentage">0.000000%</div>
+            <div class="percentage-text" id="winter-percentage">0.000000%</div>
         </div>
 
         <div class="container">
@@ -236,14 +224,43 @@
             </div>
             <div class="percentage-text" id="exam-percentage">0.000000%</div>
         </div>
+
+        <div class="container">
+            <div class="main-title">距離 2027/06/08 10:30 畢業典禮結束 還有</div>
+
+            <div class="timer-wrapper">
+                <div class="time-box">
+                    <div class="time-value" id="grad-days">00</div>
+                    <div class="time-label">DAYS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-hours">00</div>
+                    <div class="time-label">HOURS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-minutes">00</div>
+                    <div class="time-label">MINS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-box">
+                    <div class="time-value" id="grad-seconds">00</div>
+                    <div class="time-label">SECS</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="grad-progress-bar"></div>
+            </div>
+            <div class="percentage-text" id="grad-percentage">0.000000%</div>
+        </div>
     </div>
 
     <script>
-        // ==================== 1. 駭客任務代碼雨特效 ====================
         const canvas = document.getElementById('matrix-canvas');
         const ctx = canvas.getContext('2d');
 
-        // 讓 Canvas 填滿視窗
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -251,26 +268,19 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
-        // 設定數位雨字元（包含日文半角與數字英文字母，更貼近原著）
         const matrixChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ".split("");
         const fontSize = 16;
         let columns = canvas.width / fontSize;
         let rainDrops = Array(Math.floor(columns)).fill(1);
 
         function drawMatrix() {
-            // 使用帶有低透明度的黑色覆蓋，產生字元淡出（殘影）效果
             ctx.fillStyle = 'rgba(2, 5, 10, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // 設定字元顏色與字型
-            ctx.fillStyle = 'rgba(0, 243, 255, 0.35)'; // 使用與主色調一致的科技青綠，並降低背景亮度以防刺眼
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < rainDrops.length; i++) {
-                // 隨機挑選字元
                 const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
 
-                // 隨機讓某些剛落下的字頭呈現白色高亮，增加層次感
                 if(Math.random() > 0.98) {
                     ctx.fillStyle = '#ffffff';
                 } else {
@@ -279,29 +289,29 @@
 
                 ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
 
-                // 如果字元落到螢幕底部，且滿足隨機機率，則回到頂部重新落下
                 if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
                     rainDrops[i] = 0;
                 }
                 rainDrops[i]++;
             }
         }
-        // 控制代碼雨的速度
+
         setInterval(drawMatrix, 33);
 
-
-        // ==================== 2. 倒數計時與進度條邏輯 ====================
-        // 兩組倒數共用同一起算時間
         const startDate = new Date("2026-06-12T21:22:32+08:00").getTime();
 
         const timers = [
             {
-                prefix: "grad",
-                endDate: new Date("2027-06-08T10:30:00+08:00").getTime()
+                prefix: "winter",
+                endDate: new Date("2027-01-20T16:00:00+08:00").getTime()
             },
             {
                 prefix: "exam",
                 endDate: new Date("2027-05-15T08:00:00+08:00").getTime()
+            },
+            {
+                prefix: "grad",
+                endDate: new Date("2027-06-08T10:30:00+08:00").getTime()
             }
         ];
 
